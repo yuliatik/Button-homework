@@ -1,0 +1,124 @@
+
+@use '../styles/_mixins' as *; 
+@use '../styles/_vars' as *;
+
+
+.primary {
+  @include buttonStyle;
+  background-color: $blue-color;
+  color: $white-color;
+  transition: background-color 0.5s ease-in-out;
+
+  .underLine {
+    @include underLineOutLine;
+    background-color: $pink-color;
+  }
+  
+  &:hover .underLine {
+    transform: translateX(0);
+  }
+}
+
+.outline {
+  @include buttonStyle;
+  background-color: transparent;
+  color: $blue-color;
+  border: 2px solid $blue-color;
+
+  .underLine {
+    @include underLineOutLine;
+    background-color: $blue-color;
+  }
+
+   &:hover .underLine {
+    transform: translateX(0);
+  }
+}
+
+.button {
+  @include displayFlex;
+  height: 50px;
+  width: 100%;
+  font-size: 18px;
+  position: relative;
+  border-radius: $border-radius;
+}
+
+.secondary {
+  background-color: $pink-color;
+  color: $white-color;
+}
+
+.transparent {
+  @include displayFlex;
+  background-color: transparent;
+  padding: 0;
+  color: $blue-color;
+}
+
+.circle {
+  @include displayFlex;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.cta {
+  @include cta-style;
+}
+
+.disabled {
+  background-color: #dcdcdc;
+  color: #7a7a7a;
+  border: none;
+  cursor: not-allowed;
+  pointer-events: none;
+
+  .underLine {
+    display: none;
+  }
+
+  &:hover {
+    background-color: #dcdcdc;
+  }
+}
+
+
+.waiting {
+    width: 42px;
+    position: absolute;
+    top: 40%;
+    left: 48%;
+    transform: translate(-50%, -50%);
+
+    circle {
+        fill: black;
+        transform: scale(1.5);
+        animation: fade-in 1.2s infinite;
+
+        @keyframes fade-in {
+            0% {
+                opacity: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        @for $i from 1 through 3 {
+            &:nth-child(#{$i}) {
+                animation-delay: 0.4s * ($i - 1);
+            }
+
+        }
+    }
+}
+
+
+
+
+
+    
